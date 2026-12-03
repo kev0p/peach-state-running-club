@@ -25,4 +25,4 @@ photos/
 On github.com: open `photos` → **Add file → Upload files** → drag photos in (type the event folder name in front of the file path). They appear on the site automatically, grouped by event.
 
 ## Put it online
-Repo **Settings → Pages → Deploy from branch → `main` / root**. The site will be at `https://kev0p.github.io/PSRC/`.
+Repo **Settings → Pages → Deploy from branch → `main` / root**. The site will be at `https://kev0p.github.io/peach-state-running-club/`.
