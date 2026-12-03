@@ -82,6 +82,24 @@
   .lightbox figcaption{color:#fff;text-align:center;margin-top:10px;font-size:.9rem}
   .lb-close{position:absolute;top:16px;right:22px;color:#fff;font-size:2rem;background:none;border:0;cursor:pointer}
 
+  /* Merch */
+  #merch{background:#fff}
+  .merch{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px}
+  .item{background:var(--cream);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+  .item .pic{aspect-ratio:1;background:linear-gradient(135deg,#ffd9c4,var(--peach));display:grid;place-items:center;font-size:3rem}
+  .item .pic img{width:100%;height:100%;object-fit:cover}
+  .item .body{padding:16px 18px 20px}
+  .item h3{font-size:1.05rem}
+  .item .sizes{color:var(--muted);font-size:.85rem}
+  .price{font-family:"Archivo Black",sans-serif;font-size:1.3rem;color:var(--peach-deep);margin-top:6px}
+  .pay{margin-top:36px;background:var(--ink);color:#fff;border-radius:20px;padding:28px}
+  .pay h3{font-family:"Archivo Black",sans-serif;font-size:1.4rem;margin-bottom:10px}
+  .pay ol{padding-left:20px;margin-bottom:18px}
+  .pay li{margin-bottom:6px}
+  .pay-methods{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
+  .pay-methods a,.pay-methods span{background:#fff;color:var(--ink);padding:10px 16px;border-radius:999px;font-weight:600;text-decoration:none;font-size:.92rem}
+  .pay .btn{background:var(--peach);color:#fff}
+
   footer{background:var(--ink);color:#e9dcd2;padding:40px 0;text-align:center;font-size:.92rem}
   footer .socials{justify-content:center;margin-bottom:16px}
   footer .btn{background:transparent;color:#fff;border:1px solid #5a4d45}
@@ -96,6 +114,7 @@
       <li><a href="#history">History</a></li>
       <li><a href="#leaders">Leaders</a></li>
       <li><a href="#photos">Photos</a></li>
+      <li><a href="#merch">Merch</a></li>
     </ul>
   </div>
 </nav>
@@ -154,6 +173,21 @@
   </div>
 </section>
 
+<!-- ============ MERCH ============ -->
+<section id="merch">
+  <div class="wrap">
+    <div class="eyebrow">Rep the club</div>
+    <h2>Merch</h2>
+    <div class="merch" id="merch-list"></div>
+    <div class="pay">
+      <h3>How to order &amp; pay</h3>
+      <ol id="pay-steps"></ol>
+      <div class="pay-methods" id="pay-methods"></div>
+      <a class="btn" id="order-btn" target="_blank" rel="noopener">Place an order</a>
+    </div>
+  </div>
+</section>
+
 <footer>
   <div class="wrap">
     <div class="socials" id="footer-socials"></div>
@@ -174,6 +208,29 @@ const CONFIG = {
   instagram: "https://www.instagram.com/YOUR_HANDLE",
   tiktok:    "https://www.tiktok.com/@YOUR_HANDLE",
   strava:    "https://www.strava.com/clubs/YOUR_CLUB",
+
+  // Merch: add product photos to photos/merch/ and put the path in "photo" (optional)
+  merch: [
+    { name: "PSRC Running Tee",   price: 25, sizes: "XS–XXL",  emoji: "👕", photo: "" },
+    { name: "PSRC Singlet",       price: 30, sizes: "XS–XXL",  emoji: "🎽", photo: "" },
+    { name: "PSRC Running Hat",   price: 20, sizes: "One size", emoji: "🧢", photo: "" },
+    { name: "PSRC Crewneck",      price: 40, sizes: "S–XXL",   emoji: "🧥", photo: "" }
+  ],
+  payment: {
+    steps: [
+      "Pick your items and sizes.",
+      "Send payment using one of the options below. Put your name, item(s) and size(s) in the note.",
+      "Fill out the order form so we know what to set aside.",
+      "Pick up your gear at the next group run (or ask about shipping)."
+    ],
+    methods: [
+      { label: "Venmo: @YOUR_VENMO",   url: "https://venmo.com/u/YOUR_VENMO" },
+      { label: "Cash App: $YOUR_CASHTAG", url: "https://cash.app/$YOUR_CASHTAG" },
+      { label: "Zelle: your@email.com", url: "" },
+      { label: "Cash at group runs",    url: "" }
+    ],
+    orderLink: "https://forms.gle/YOUR_ORDER_FORM"   // Google Form, or a mailto: link
+  },
 
   // GitHub repo that holds the photos folder (owner/repo)
   repo: "GITHUB_USER/PSRC",
@@ -210,6 +267,17 @@ document.getElementById("leaders-list").innerHTML = CONFIG.leaders.map(l=>`
     <h3>${l.name}</h3><div class="role">${l.role}</div><p>${l.bio}</p>
   </div>`).join("");
 
+/* ---------- Merch ---------- */
+document.getElementById("merch-list").innerHTML = CONFIG.merch.map(m=>`
+  <div class="item">
+    <div class="pic">${m.photo?`<img src="${m.photo}" alt="${m.name}">`:m.emoji}</div>
+    <div class="body"><h3>${m.name}</h3><div class="sizes">${m.sizes}</div><div class="price">$${m.price}</div></div>
+  </div>`).join("");
+document.getElementById("pay-steps").innerHTML = CONFIG.payment.steps.map(t=>`<li>${t}</li>`).join("");
+document.getElementById("pay-methods").innerHTML = CONFIG.payment.methods.map(m=>
+  m.url?`<a href="${m.url}" target="_blank" rel="noopener">${m.label}</a>`:`<span>${m.label}</span>`).join("");
+document.getElementById("order-btn").href = CONFIG.payment.orderLink;
+
 /* ---------- Photo gallery (auto-loads from photos/ folder on GitHub) ---------- */
 const IMG = /\.(jpe?g|png|gif|webp|avif)$/i;
 const gallery = document.getElementById("gallery");
@@ -222,7 +290,7 @@ async function loadPhotos(){
     if(!r.ok) throw 0;
     const data = await r.json();
     photos = data.tree
-      .filter(f=>f.type==="blob" && f.path.startsWith("photos/") && !f.path.startsWith("photos/leaders/") && IMG.test(f.path))
+      .filter(f=>f.type==="blob" && f.path.startsWith("photos/") && !f.path.startsWith("photos/leaders/") && !f.path.startsWith("photos/merch/") && IMG.test(f.path))
       .map(f=>{
         const parts = f.path.split("/");
         const event = parts.length>2 ? parts[1].replace(/[-_]/g," ") : "Misc";
