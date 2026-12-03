@@ -78,8 +78,9 @@
 
   /* Leaders */
   #leaders{background:#fff}
-  .leaders{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px}
-  .leader{background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:24px;text-align:center}
+  .leaders{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:20px}
+  .leader{background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:22px 16px;text-align:center}
+  .leader:first-child{border-color:var(--peach);box-shadow:0 0 0 2px var(--peach) inset}
   .avatar{width:110px;height:110px;border-radius:50%;margin:0 auto 14px;background:var(--peach);color:#fff;display:grid;place-items:center;font-family:"Archivo Black",sans-serif;font-size:2rem;overflow:hidden}
   .avatar img{width:100%;height:100%;object-fit:cover}
   .leader h3{font-size:1.1rem}
@@ -211,7 +212,7 @@
 <section id="leaders">
   <div class="wrap">
     <div class="eyebrow">The crew</div>
-    <h2>Our Leaders</h2>
+    <h2><span id="leaders-year"></span> Leadership Team</h2>
     <div class="leaders" id="leaders-list"></div>
   </div>
 </section>
@@ -295,11 +296,21 @@ const CONFIG = {
   branch: "main",
 
   // Leaders: add a photo file in photos/leaders/ and put its path in "photo" (optional)
+  // Leadership team: update the year and list each season
+  leadersYear: 2026,
   leaders: [
-    { name: "Kevin Perkins", role: "Founder", bio: "Started PSRC in August 2024 and kept it going through the early months. Also runs the tennis streetwear brand Düs.", photo: "" },
-    { name: "Leader Name", role: "Run Captain",         bio: "Short bio goes here.", photo: "" },
-    { name: "Leader Name", role: "Events Lead",         bio: "Short bio goes here.", photo: "" },
-    { name: "Leader Name", role: "Social Media",        bio: "Short bio goes here.", photo: "" }
+    { name: "Kevin", role: "Founder", photo: "photos/leaders/kevin.jpg" },
+    { name: "Jaeyoon", role: "Leader", photo: "photos/leaders/jaeyoon.jpg" },
+    { name: "Edy", role: "Leader", photo: "photos/leaders/edy.jpg" },
+    { name: "Gaines", role: "Leader", photo: "photos/leaders/gaines.jpg" },
+    { name: "Luis", role: "Leader", photo: "photos/leaders/luis.jpg" },
+    { name: "Bailey", role: "Leader", photo: "photos/leaders/bailey.jpg" },
+    { name: "Eli", role: "Leader", photo: "photos/leaders/eli.jpg" },
+    { name: "Ashley", role: "Leader", photo: "photos/leaders/ashley.jpg" },
+    { name: "Moses", role: "Leader", photo: "photos/leaders/moses.jpg" },
+    { name: "Vanessa", role: "Leader", photo: "photos/leaders/vanessa.jpg" },
+    { name: "Tyler", role: "Leader", photo: "photos/leaders/tyler.jpg" },
+    { name: "Nhan", role: "Leader", photo: "photos/leaders/nhan.jpg" }
   ]
 };
 
@@ -318,11 +329,12 @@ renderSocials(document.getElementById("footer-socials"));
 document.getElementById("yr").textContent = new Date().getFullYear();
 
 /* ---------- Leaders ---------- */
+document.getElementById("leaders-year").textContent = CONFIG.leadersYear;
 const initials = n => n.split(" ").map(w=>w[0]).join("").slice(0,2).toUpperCase();
 document.getElementById("leaders-list").innerHTML = CONFIG.leaders.map(l=>`
   <div class="leader">
     <div class="avatar">${l.photo?`<img src="${l.photo}" alt="${l.name}">`:initials(l.name)}</div>
-    <h3>${l.name}</h3><div class="role">${l.role}</div><p>${l.bio}</p>
+    <h3>${l.name}</h3><div class="role">${l.role}</div>${l.bio?`<p>${l.bio}</p>`:""}
   </div>`).join("");
 
 /* ---------- Merch ---------- */
