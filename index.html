@@ -53,6 +53,25 @@
   .timeline span{color:var(--muted);font-size:.95rem}
   @media(max-width:760px){.history-grid{grid-template-columns:1fr}}
 
+  .hero-time{display:inline-block;margin:-10px 0 26px;padding:6px 14px;border:2px solid rgba(255,255,255,.7);border-radius:999px;font-weight:600;letter-spacing:.04em}
+  /* Why 6:33 */
+  .why{background:var(--ink);color:#fff}
+  .why-grid{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
+  .big-time{font-family:"Archivo Black",sans-serif;font-size:clamp(4.5rem,14vw,9rem);line-height:.9;color:var(--peach)}
+  .big-time small{display:block;font-size:.3em;color:#fff;letter-spacing:.2em;margin-top:8px}
+  .eyebrow.light{color:var(--peach)}
+  .why p{max-width:56ch;margin-bottom:14px;color:#efe3da}
+  .why .todo{color:var(--peach);font-style:italic}
+  .why .btn{margin-top:8px}
+  @media(max-width:760px){.why-grid{grid-template-columns:1fr;gap:20px}}
+  /* Runs */
+  .runs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+  .run{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;border-top:6px solid var(--peach)}
+  .run .day{text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;font-weight:600;color:var(--peach-deep)}
+  .run h3{font-family:"Archivo Black",sans-serif;font-size:1.3rem;margin:4px 0 8px}
+  .run p{color:var(--muted);font-size:.95rem}
+  .run .time{font-family:"Archivo Black",sans-serif;font-size:1.5rem;margin-top:12px}
+
   /* Leaders */
   #leaders{background:#fff}
   .leaders{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px}
@@ -112,6 +131,8 @@
     <a href="#" class="logo">PS<span>RC</span></a>
     <ul>
       <li><a href="#history">History</a></li>
+      <li><a href="#why-633">6:33</a></li>
+      <li><a href="#runs">Runs</a></li>
       <li><a href="#leaders">Leaders</a></li>
       <li><a href="#photos">Photos</a></li>
       <li><a href="#merch">Merch</a></li>
@@ -122,7 +143,8 @@
 <header class="hero">
   <div class="wrap">
     <h1>Peach State Running Club</h1>
-    <p>Georgia runners chasing miles, PRs and good company. Every pace welcome.</p>
+    <p>A collective of runners at every level, from first-timers to marathoners and ultra runners. Atlanta &amp; Duluth, GA. Every pace welcome.</p>
+    <div class="hero-time">Wednesdays · 6:33 PM · Duluth</div>
     <div class="socials" id="hero-socials"></div>
   </div>
 </header>
@@ -134,17 +156,46 @@
     <h2>History</h2>
     <div class="history-grid">
       <div>
-        <!-- EDIT: replace with your real story -->
-        <p>Peach State Running Club started with a handful of friends who wanted a reason to get out the door together. What began as one weekly run has grown into a community of runners of every pace and background.</p>
-        <p>Today PSRC hosts group runs, race-day meetups and social events across Georgia, and we're still built on the same idea: show up, run your run, and cheer for everyone else.</p>
+        <p>Kevin Perkins founded Peach State Running Club in August 2024. It started small: one run a month at Westside Park in West Midtown Atlanta.</p>
+        <p>Around the fourth month, the club hit a crossroads. Kevin had to choose between keeping it going or going back to running solo. He kept going, and within two weeks things started picking up.</p>
+        <p>In February 2025, PSRC added a weekly Wednesday night run at Good Word Brewing in downtown Duluth, which became the club's home base. Track Mondays followed. Members have since set 5K and 10K PRs together, and the club passed its first birthday in August 2025.</p>
+        <p>PSRC is about real community: seeing people for who they are and encouraging the people around you, whatever your pace.</p>
       </div>
-      <!-- EDIT: add, remove or change milestones -->
       <ul class="timeline">
-        <li><strong>20XX</strong><span>PSRC founded — first group run.</span></li>
-        <li><strong>20XX</strong><span>First club race as a team.</span></li>
-        <li><strong>20XX</strong><span>Strava group launched.</span></li>
-        <li><strong>Today</strong><span>Weekly runs and a growing crew.</span></li>
+        <li><strong>Aug 2024</strong><span>PSRC founded, with monthly runs at Westside Park, Atlanta.</span></li>
+        <li><strong>Dec 2024</strong><span>Month four: keep going or quit? The club kept going.</span></li>
+        <li><strong>Feb 2025</strong><span>Weekly Wednesday runs start at Good Word Brewing, Duluth.</span></li>
+        <li><strong>Aug 2025</strong><span>First anniversary, plus member 5K &amp; 10K PRs.</span></li>
+        <li><strong>Today</strong><span>Weekly Wednesdays, Track Mondays and first-Sunday runs.</span></li>
       </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY 6:33 ============ -->
+<section id="why-633" class="why">
+  <div class="wrap why-grid">
+    <div class="big-time">6:33<small>PM</small></div>
+    <div>
+      <div class="eyebrow light">Club highlight</div>
+      <h2>Why 6:33 PM?</h2>
+      <!-- EDIT: paste the real reason from the Instagram post here -->
+      <p>Our runs don't start at 6:30. They start at 6:33, and the three minutes mean something to us.</p>
+      <p class="todo">[Story behind 6:33 goes here, from our Instagram post.]</p>
+      <a class="btn" href="https://www.instagram.com/peachstate.runclub/" target="_blank" rel="noopener">Read the post on Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RUNS ============ -->
+<section id="runs">
+  <div class="wrap">
+    <div class="eyebrow">Come run with us</div>
+    <h2>Where &amp; When</h2>
+    <div class="runs">
+      <div class="run"><div class="day">Wednesdays</div><h3>Weekly Run</h3><p>Good Word Brewing<br>3085 Main St, Duluth, GA</p><div class="time">6:33 PM</div></div>
+      <div class="run"><div class="day">Mondays</div><h3>Track Monday</h3><p>Local high school track<br>Check Instagram for details</p><div class="time">See IG</div></div>
+      <div class="run"><div class="day">1st Sunday</div><h3>Monthly Run</h3><p>Westside Park<br>West Midtown, Atlanta</p><div class="time">See IG</div></div>
     </div>
   </div>
 </section>
@@ -205,9 +256,9 @@
    EDIT THESE SETTINGS
    ========================================================= */
 const CONFIG = {
-  instagram: "https://www.instagram.com/YOUR_HANDLE",
-  tiktok:    "https://www.tiktok.com/@YOUR_HANDLE",
-  strava:    "https://www.strava.com/clubs/YOUR_CLUB",
+  instagram: "https://www.instagram.com/peachstate.runclub/",
+  tiktok:    "https://www.tiktok.com/@peachstaterunclub",
+  strava:    "https://strava.app.link/dnIu1UNgz8b",
 
   // Merch: add product photos to photos/merch/ and put the path in "photo" (optional)
   merch: [
@@ -238,7 +289,7 @@ const CONFIG = {
 
   // Leaders: add a photo file in photos/leaders/ and put its path in "photo" (optional)
   leaders: [
-    { name: "Leader Name", role: "Founder & President", bio: "Short bio goes here.", photo: "" },
+    { name: "Kevin Perkins", role: "Founder", bio: "Started PSRC in August 2024 and kept it going through the early months. Also runs the tennis streetwear brand Düs.", photo: "" },
     { name: "Leader Name", role: "Run Captain",         bio: "Short bio goes here.", photo: "" },
     { name: "Leader Name", role: "Events Lead",         bio: "Short bio goes here.", photo: "" },
     { name: "Leader Name", role: "Social Media",        bio: "Short bio goes here.", photo: "" }
