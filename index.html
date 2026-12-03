@@ -75,6 +75,17 @@
   .why .rip{font-size:.9rem;color:var(--muted);margin-bottom:14px}
   @media(max-width:760px){.why-grid{grid-template-columns:1fr;gap:20px}}
 
+  /* Logo story */
+  .logo-story{background:radial-gradient(circle at 20% 50%,rgba(241,150,129,.12),transparent 50%),var(--bg)}
+  .logo-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:56px;align-items:center}
+  .logo-art{width:100%;max-width:400px;justify-self:center;transform:rotate(-4deg)}
+  .logo-story p{color:#ddd2cc;max-width:58ch;margin-bottom:14px}
+  .logo-story strong{color:var(--peach)}
+  .logo-story .frko-note{color:var(--green-light);font-weight:500}
+  .btn-outline{background:transparent;color:var(--text);border:1px solid var(--green)}
+  .btn-outline:hover{background:var(--green);color:#fff}
+  @media(max-width:760px){.logo-grid{grid-template-columns:1fr;gap:24px}.logo-art{max-width:260px}}
+
   /* Runs */
   .runs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
   .run{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;border-top:6px solid var(--green)}
@@ -152,6 +163,7 @@
     <ul>
       <li><a href="#history">History</a></li>
       <li><a href="#why-633">6:33</a></li>
+      <li><a href="#logo">Logo</a></li>
       <li><a href="#runs">Runs</a></li>
       <li><a href="#leaders">Leaders</a></li>
       <li><a href="#photos">Photos</a></li>
@@ -209,6 +221,25 @@
       <p class="legacy">Every Wednesday at 6:33, we run to cement her legacy and honor her.</p>
       <p class="rip">In loving memory of Rosie Mae Perkins ∞</p>
       <a class="btn" href="https://www.instagram.com/peachstate.runclub/" target="_blank" rel="noopener">See the post on Instagram</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LOGO / FRKO ============ -->
+<section id="logo" class="logo-story">
+  <div class="wrap logo-grid">
+    <img class="logo-art" src="assets/logo-badge.png" alt="The Running Peach logo by FRKO">
+    <div>
+      <div class="eyebrow">The Running Peach</div>
+      <h2>FRKO Drew This</h2>
+      <p>When PSRC started, we had a pretty generic logo. After some brainstorming, Kevin wanted something people could connect with, something that felt like Atlanta.</p>
+      <p>So he reached out to <strong>FRKO</strong>, a legendary Atlanta artist whose work he'd been a fan of for years. FRKO came back with our beloved Running Peach, the mascot you'll see on our shirts, our posts and all around the city.</p>
+      <p>If you know, you know. Now everyone else knows the story too.</p>
+      <p class="frko-note">FRKO also started his own run club, Big Back Tryna Run Club. Go show him some love.</p>
+      <div class="socials">
+        <a class="btn" href="https://www.instagram.com/freakorico/" target="_blank" rel="noopener">@freakorico</a>
+        <a class="btn btn-outline" href="https://www.instagram.com/bigbacktrynarunclub/" target="_blank" rel="noopener">@bigbacktrynarunclub</a>
+      </div>
     </div>
   </div>
 </section>
